@@ -8,3 +8,4 @@ icon        = "history"
 description = "View NixOS generations, diffs, and run switch, boot, or cleanup actions."
 plugin_api  = 62
 tags        = ["nixos", "generations", "panel"]
+dependencies = ["nixos-rebuild"]

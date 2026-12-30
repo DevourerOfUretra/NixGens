@@ -6,7 +6,9 @@ A Noctalia v5.8.0 plugin that shows NixOS generations and lets you inspect chang
 
 ## Requirements
 
-- NixOS with `nixos-rebuild`
+- Noctalia v5.8.0 (plugin API 62+)
+- NixOS with `nixos-rebuild` and flakes enabled (needed by `nix store diff-closures`)
+- `git` (Noctalia uses it to fetch git sources)
 
 ## Installation
 
@@ -14,6 +16,13 @@ A Noctalia v5.8.0 plugin that shows NixOS generations and lets you inspect chang
 noctalia msg plugins source add devourer-nix-gens git https://github.com/DevourerOfUretra/NixGens
 noctalia msg plugins enable devourerofuretra/nix-gens
 ```
+
+You can also add the repository URL as a git source in **Settings → Plugins**, then enable **Nix Generations**.
+
+## Settings
+
+- **NixOS flake** (`flake`, default `/etc/nixos#nixos`) — flake reference used by Switch and Boot. If your flake lives elsewhere (for example `/home/me/nixos#myhost`), change it in **Settings → Plugins**.
+- **Generations to keep** (`keep_generations`, default `5`) — number of latest generations kept by Clean up.
 
 ## Usage
 
@@ -25,4 +34,4 @@ noctalia msg panel-toggle devourerofuretra/nix-gens:panel
 
 Or add the NixOS logo widget to a bar in the Noctalia settings.
 
-The panel shows the generation list, a closures diff between neighboring generations, and Switch, Boot, and "Clean up" buttons. "Clean up" keeps the latest 5 generations and asks for confirmation. Actions run in a terminal.
+The panel shows the generation list, a closures diff between neighboring generations, and Switch, Boot, and "Clean up" buttons. "Clean up" keeps the configured number of latest generations and asks for confirmation. Actions run in a terminal.

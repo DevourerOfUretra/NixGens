@@ -19,6 +19,25 @@ local cleanConfirm = false
 
 local showDiff
 
+local function flakeRef()
+  local value = noctalia.getConfig("flake")
+  if type(value) == "string" then
+    local trimmed = noctalia.string.trim(value)
+    if trimmed ~= "" then
+      return trimmed
+    end
+  end
+  return FLAKE
+end
+
+local function keepCount()
+  local value = tonumber(noctalia.getConfig("keep_generations"))
+  if value and value >= 1 then
+    return math.floor(value)
+  end
+  return KEEP_GENERATIONS
+end
+
 local function renderLoading()
   panel.render(ui.column({
     fill = "surface_container/0.6",
@@ -107,7 +126,7 @@ local function renderList()
       ui.button({ text = "Switch", variant = "primary", onClick = "onSwitch" }),
       ui.button({ text = "Boot", onClick = "onBoot" }),
       ui.button({
-        text = cleanConfirm and ("Are you sure? The last " .. tostring(KEEP_GENERATIONS) .. " will remain") or "Clean up",
+        text = cleanConfirm and ("Are you sure? The last " .. tostring(keepCount()) .. " will remain") or "Clean up",
         variant = "destructive",
         onClick = "onClean",
       }),
@@ -265,13 +284,13 @@ end
 
 function onSwitch()
   cleanConfirm = false
-  noctalia.runInTerminal("sudo nixos-rebuild switch --flake " .. FLAKE .. TERMINAL_SUFFIX)
+  noctalia.runInTerminal("sudo nixos-rebuild switch --flake " .. flakeRef() .. TERMINAL_SUFFIX)
   render()
 end
 
 function onBoot()
   cleanConfirm = false
-  noctalia.runInTerminal("sudo nixos-rebuild boot --flake " .. FLAKE .. TERMINAL_SUFFIX)
+  noctalia.runInTerminal("sudo nixos-rebuild boot --flake " .. flakeRef() .. TERMINAL_SUFFIX)
   render()
 end
 
@@ -283,7 +302,7 @@ function onClean()
   end
   cleanConfirm = false
   local cmd = "sudo nix-env -p " .. SYSTEM_PROFILE
-    .. " --delete-generations +" .. tostring(KEEP_GENERATIONS)
+    .. " --delete-generations +" .. tostring(keepCount())
     .. " && sudo nix-collect-garbage"
     .. " && sudo " .. SYSTEM_PROFILE .. "/bin/switch-to-configuration boot"
     .. TERMINAL_SUFFIX

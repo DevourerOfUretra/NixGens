@@ -3,6 +3,27 @@ name = "Nix Generations"
 version = "0.1.0"
 plugin_api = 62
 author = "DevourerOfUretra"
+license = "MIT"
+icon = "history"
+description = "View NixOS generations, diffs, and run switch, boot, or cleanup actions."
+tags = ["nixos", "generations", "panel"]
+dependencies = ["nixos-rebuild"]
+
+[[setting]]
+key = "flake"
+type = "string"
+label_key = "settings.flake.label"
+description_key = "settings.flake.description"
+default = "/etc/nixos#nixos"
+
+[[setting]]
+key = "keep_generations"
+type = "int"
+label_key = "settings.keep_generations.label"
+description_key = "settings.keep_generations.description"
+default = 5
+min = 1
+max = 50
 
 [[widget]]
 id = "button"
