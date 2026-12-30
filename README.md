@@ -2,6 +2,8 @@
 
 A Noctalia v5.8.0 plugin that shows NixOS generations and lets you inspect changes and run rebuild actions.
 
+![Nix Generations panel](screenshots/panel.png)
+
 ## Requirements
 
 - NixOS with `nixos-rebuild`
