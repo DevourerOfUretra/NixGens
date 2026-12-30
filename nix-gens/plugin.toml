@@ -1,13 +1,13 @@
 id = "devourerofuretra/nix-gens"
 name = "Nix Generations"
-version = "0.1.0"
-plugin_api = 62
+version = "0.2.0"
+plugin_api = 63
 author = "DevourerOfUretra"
 license = "MIT"
 icon = "history"
 description = "View NixOS generations, diffs, and run switch, boot, or cleanup actions."
-tags = ["nixos", "generations", "panel"]
-dependencies = ["nixos-rebuild"]
+tags = ["panel", "system", "utility", "nixos"]
+dependencies = ["nix", "nix-env", "nix-collect-garbage", "nixos-rebuild", "sudo"]
 
 [[setting]]
 key = "flake"

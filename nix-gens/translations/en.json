@@ -1,6 +1,12 @@
 {
-  "settings.flake.label": "NixOS flake",
-  "settings.flake.description": "Flake reference used by Switch and Boot, for example /etc/nixos#nixos.",
-  "settings.keep_generations.label": "Generations to keep",
-  "settings.keep_generations.description": "Number of latest generations kept by Clean up."
+  "settings": {
+    "flake": {
+      "label": "NixOS flake",
+      "description": "Flake reference used by Switch and Boot, for example /etc/nixos#nixos."
+    },
+    "keep_generations": {
+      "label": "Generations to keep",
+      "description": "Number of latest generations kept by Clean up."
+    }
+  }
 }
