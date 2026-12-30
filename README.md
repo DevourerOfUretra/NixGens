@@ -35,3 +35,7 @@ noctalia msg panel-toggle devourerofuretra/nix-gens:panel
 Or add the NixOS logo widget to a bar in the Noctalia settings.
 
 The panel shows the generation list, a closures diff between neighboring generations, and Switch, Boot, and "Clean up" buttons. "Clean up" keeps the configured number of latest generations and asks for confirmation. Actions run in a terminal.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
