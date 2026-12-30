@@ -1,0 +1,15 @@
+id = "devourerofuretra/nix-gens"
+name = "Nix Generations"
+version = "0.1.0"
+plugin_api = 62
+author = "DevourerOfUretra"
+
+[[widget]]
+id = "button"
+entry = "widget.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 560
+height = 640

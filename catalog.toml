@@ -1,0 +1,10 @@
+[[plugin]]
+id          = "devourerofuretra/nix-gens"
+name        = "Nix Generations"
+version     = "0.1.0"
+author      = "DevourerOfUretra"
+license     = "MIT"
+icon        = "history"
+description = "View NixOS generations, diffs, and run switch, boot, or cleanup actions."
+plugin_api  = 62
+tags        = ["nixos", "generations", "panel"]
